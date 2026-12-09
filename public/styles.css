@@ -1,0 +1,1104 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+/* ==================================
+   PALETA Y CONFIGURACIÓN GENERAL
+================================== */
+
+:root {
+    --wine: #702D3B;
+    --wine-dark: #51202D;
+    --rose: #C98791;
+    --rose-light: #F0D9D9;
+    --brown: #C9A88F;
+    --brown-light: #E8D8CB;
+    --ivory: #F7F0E9;
+    --white: #FFFFFF;
+    --text: #382D2B;
+    --muted: #887A75;
+    --border: #E9DED6;
+    --shadow: 0 12px 35px rgba(83, 42, 46, 0.07);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--ivory);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==================================
+   BARRA SUPERIOR
+================================== */
+
+.topbar {
+    min-height: 76px;
+    padding: 0 7%;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--wine);
+    text-decoration: none;
+    font-weight: 800;
+    letter-spacing: 2px;
+    font-size: 17px;
+}
+
+.brand-icon {
+    font-size: 25px;
+    color: var(--rose);
+}
+
+.topbar-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+/* ==================================
+   CONTENEDOR PRINCIPAL
+================================== */
+
+.main-container {
+    width: min(1050px, 90%);
+    margin: auto;
+    padding: 65px 0 90px;
+}
+
+.intro {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 48px;
+}
+
+.eyebrow,
+.section-label {
+    color: var(--rose);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 5vw, 53px);
+    color: var(--wine);
+    line-height: 1.2;
+    margin: 12px 0;
+}
+
+.intro p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* ==================================
+   PANELES
+================================== */
+
+.setup-panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 30px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+}
+
+.section-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    margin-bottom: 27px;
+}
+
+.section-number {
+    min-width: 43px;
+    height: 43px;
+    background: var(--rose-light);
+    color: var(--wine);
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--wine);
+    font-size: 25px;
+    line-height: 1.3;
+    margin-top: 4px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* ==================================
+   CAMPOS Y FORMULARIOS
+================================== */
+
+.setup-panel label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 17px 0 8px;
+}
+
+.setup-panel input:not([type="checkbox"]):not([type="radio"]),
+.setup-panel select,
+.setup-panel textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: #FFFCFA;
+    color: var(--text);
+    outline: none;
+    transition: 0.2s;
+}
+
+.setup-panel input:focus,
+.setup-panel select:focus,
+.setup-panel textarea:focus {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 3px rgba(201, 135, 145, 0.15);
+}
+
+.setup-panel textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+.field-hint {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 9px;
+}
+
+/* ==================================
+   BUSCADOR
+================================== */
+
+.search-area {
+    background: var(--ivory);
+    padding: 17px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.search-area label {
+    margin-top: 0;
+}
+
+/* ==================================
+   CATEGORÍAS DESPLEGABLES
+================================== */
+
+.category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.category-dropdown {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #FFFCFA;
+    transition: 0.2s;
+}
+
+.category-dropdown[open] {
+    border-color: var(--rose);
+    background: var(--white);
+}
+
+.category-dropdown summary {
+    min-height: 73px;
+    padding: 15px 19px;
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 5px 15px;
+    font-weight: 800;
+    color: var(--wine);
+}
+
+.category-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.category-dropdown summary::after {
+    content: "+";
+    font-size: 23px;
+    color: var(--rose);
+    margin-left: auto;
+}
+
+.category-dropdown[open] summary::after {
+    content: "−";
+}
+
+.category-dropdown summary:hover {
+    background: var(--ivory);
+}
+
+.category-description {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.category-content {
+    padding: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.catalog-placeholder {
+    padding: 15px;
+    background: var(--ivory);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+.category-content h3 {
+    color: var(--wine);
+    font-family: 'Playfair Display', serif;
+    margin: 20px 0 10px;
+}
+
+.category-content h3:first-child {
+    margin-top: 0;
+}
+
+.politics-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 18px;
+    background: var(--ivory);
+    padding: 17px;
+    border-radius: 13px;
+}
+
+.politics-filters label {
+    margin-top: 0;
+}
+
+/* ==================================
+   PERSONAJES SELECCIONADOS
+================================== */
+
+.selected-area {
+    margin-top: 30px;
+    padding: 20px;
+    background: var(--ivory);
+    border-radius: 15px;
+}
+
+.selected-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.selected-heading h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--wine);
+}
+
+#selectedCount {
+    font-size: 12px;
+    color: var(--wine);
+    background: var(--rose-light);
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-weight: 700;
+}
+
+.selected-characters {
+    margin-top: 15px;
+}
+
+.empty-selection {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    padding: 15px;
+}
+
+/* ==================================
+   MODALIDADES
+================================== */
+
+.mode-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+}
+
+.mode-option {
+    margin: 0 !important;
+    cursor: pointer;
+}
+
+.mode-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.mode-card {
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 9px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: #FFFCFA;
+    transition: 0.2s;
+}
+
+.mode-option input:checked + .mode-card {
+    border: 2px solid var(--wine);
+    background: var(--rose-light);
+}
+
+.mode-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--rose);
+}
+
+.mode-icon {
+    font-size: 30px;
+}
+
+.mode-card strong {
+    color: var(--wine);
+    font-size: 14px;
+}
+
+.mode-card small {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* ==================================
+   EQUIPOS
+================================== */
+
+#teamsConfiguration {
+    margin-top: 25px;
+    padding: 20px;
+    background: var(--ivory);
+    border-radius: 15px;
+}
+
+#teamsConfiguration h3 {
+    color: var(--wine);
+    font-family: 'Playfair Display', serif;
+}
+
+#teamsConfiguration p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 6px 0 15px;
+}
+
+.team-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.team-box {
+    min-height: 100px;
+    padding: 15px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.team-box h4 {
+    color: var(--wine);
+    margin-bottom: 10px;
+}
+
+/* ==================================
+   OPCIONES EXTRA
+================================== */
+
+.toggle-option {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 15px;
+    background: #FFFCFA;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    cursor: pointer;
+    margin-top: 12px !important;
+}
+
+.toggle-option input {
+    accent-color: var(--wine);
+    width: 17px;
+    height: 17px;
+}
+
+.toggle-option span {
+    font-size: 13px;
+}
+
+/* ==================================
+   BOTONES
+================================== */
+
+#addCustomCharacter {
+    padding: 12px 18px;
+    margin-top: 17px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--brown-light);
+    color: var(--wine);
+    font-weight: 700;
+}
+
+#addCustomCharacter:hover {
+    background: var(--brown);
+}
+
+.create-section {
+    text-align: center;
+    padding: 45px 25px;
+    margin-top: 35px;
+    background: var(--wine);
+    color: var(--white);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+.create-section .section-label {
+    color: var(--rose-light);
+}
+
+.create-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 33px;
+    margin: 10px 0;
+}
+
+.create-section p {
+    color: #F0D9D9;
+    font-size: 13px;
+}
+
+.create-button {
+    margin-top: 23px;
+    padding: 16px 28px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--white);
+    color: var(--wine);
+    font-weight: 800;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.create-button:hover {
+    background: var(--rose-light);
+    transform: translateY(-3px);
+}
+
+.setup-message {
+    margin-top: 15px;
+    font-size: 12px;
+}
+
+/* ==================================
+   PIE DE PÁGINA
+================================== */
+
+.footer {
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    padding: 25px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.footer span:first-child {
+    color: var(--wine);
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* ==================================
+   ADAPTACIÓN A CELULARES
+================================== */
+
+@media (max-width: 700px) {
+
+    .topbar {
+        padding: 0 5%;
+        min-height: 65px;
+    }
+
+    .topbar-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .main-container {
+        width: 92%;
+        padding-top: 40px;
+    }
+
+    .setup-panel {
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .mode-options {
+        grid-template-columns: 1fr;
+    }
+
+    .mode-card {
+        min-height: 125px;
+    }
+
+    .politics-filters,
+    .team-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .category-dropdown summary {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .category-dropdown summary::after {
+        position: absolute;
+        right: 30px;
+    }
+
+    .create-section h2 {
+        font-size: 27px;
+    }
+
+    .footer {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+/* ==========================================
+   IA DEBATE - DISEÑO DE LA ARENA
+========================================== */
+
+#arenaSection {
+    min-height: 100vh;
+    padding: 40px 5%;
+    background: #702D3B;
+    color: #F4EAE1;
+}
+
+.arena-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.arena-header .section-label {
+    display: inline-block;
+    color: #E8BFC3;
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.arena-header h1 {
+    font-size: clamp(30px, 5vw, 52px);
+    margin: 10px 0;
+    color: #F4EAE1;
+}
+
+.arena-header p {
+    color: #E8C9C5;
+    font-size: 16px;
+}
+
+/* PARTICIPANTES */
+
+.arena-participants {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto 35px;
+}
+
+.arena-character {
+    background: #F4EAE1;
+    color: #702D3B;
+    padding: 24px;
+    border-radius: 20px;
+    text-align: center;
+    border: 3px solid #C98791;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+}
+
+.arena-character h3 {
+    font-size: 22px;
+    margin: 0 0 12px;
+}
+
+.arena-character p {
+    color: #755B55;
+    line-height: 1.5;
+}
+
+.arena-character span {
+    display: inline-block;
+    margin-top: 10px;
+    background: #C98791;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* ESCENARIO */
+
+.arena-stage {
+    max-width: 1000px;
+    margin: auto;
+    background: #F4EAE1;
+    color: #702D3B;
+    padding: 25px;
+    border-radius: 24px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+.arena-status {
+    text-align: center;
+    padding: 14px;
+    background: #EBD5D0;
+    border-radius: 12px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* MENSAJES */
+
+.arena-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-height: 550px;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.arena-message {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    border-left: 6px solid #C98791;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    animation: aparecerMensaje 0.4s ease;
+}
+
+.arena-message h3 {
+    color: #702D3B;
+    margin: 0 0 8px;
+}
+
+.arena-message span {
+    color: #A77B73;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.arena-message p {
+    color: #493B38;
+    line-height: 1.7;
+}
+
+/* BOTONES */
+
+.arena-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.arena-controls button {
+    border: none;
+    border-radius: 30px;
+    padding: 14px 24px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #C98791;
+    color: white;
+    transition: 0.3s;
+}
+
+.arena-controls button:hover {
+    background: #E0A9AE;
+    transform: translateY(-3px);
+}
+
+.arena-controls button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ANIMACIÓN */
+
+@keyframes aparecerMensaje {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* PANTALLAS PEQUEÑAS */
+
+@media (max-width: 600px) {
+    #arenaSection {
+        padding: 25px 15px;
+    }
+
+    .arena-stage {
+        padding: 15px;
+    }
+
+    .arena-controls {
+        flex-direction: column;
+    }
+
+    .arena-controls button {
+        width: 100%;
+    }
+}
+
+
+/* =================================
+   LUCIFER - ILUSTRACIÓN CSS
+================================= */
+
+
+.character-illustration {
+    width: 100%;
+    height: 115px;
+    margin: 0 auto 10px;
+    border-radius: 12px;
+    background: #F4EAE1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.lucifer-horns {
+    top: 17px;
+    transform: scale(0.65);
+}
+
+.lucifer-face {
+    font-size: 48px;
+    margin-top: 8px;
+}
+
+.lucifer-body {
+    width: 65px;
+    height: 38px;
+    margin-top: -4px;
+    border-width: 2px;
+    border-radius: 25px 25px 8px 8px;
+}
+
+.lucifer-body::after {
+    left: 27px;
+    width: 8px;
+    height: 25px;
+}
+
+
+
+/* =====================================
+   CATÁLOGO - TARJETAS IA DEBATE
+===================================== */
+
+.character-card {
+    background: #F4EAE1;
+    border: 1px solid #D9B9AC;
+    border-radius: 16px;
+    padding: 12px;
+    width: 100%;
+    max-width: 220px;
+    color: #493B38;
+    text-align: center;
+    box-shadow: 0 5px 16px rgba(60, 20, 30, 0.12);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.character-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(60, 20, 30, 0.2);
+}
+
+.character-illustration {
+    height: 105px;
+    width: 100%;
+    margin-bottom: 9px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #EBD5D0, #F4EAE1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.character-card h4 {
+    color: #702D3B;
+    font-size: 17px;
+    margin: 5px 0;
+}
+
+.character-card p {
+    font-size: 11px;
+    line-height: 1.4;
+    margin: 5px 0;
+    color: #755B55;
+}
+
+.character-card button {
+    background: #702D3B;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.character-card button:hover {
+    background: #C98791;
+}
+
+/* ORGANIZACIÓN DEL CATÁLOGO */
+#characterCatalog,
+.character-catalog,
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+    justify-items: center;
+}
+
+
+/* LUCIFER - ROSTRO CSS */
+.lucifer-art {
+    position: relative;
+    background: radial-gradient(circle, #E8C9C5, #F4EAE1);
+}
+
+.lucifer-face {
+    width: 53px;
+    height: 60px;
+    background: #D9A18D;
+    border: 3px solid #702D3B;
+    border-radius: 45% 45% 48% 48%;
+    position: relative;
+    z-index: 2;
+    margin-top: 15px;
+}
+
+.lucifer-face::before {
+    content: "⌒  ⌒";
+    position: absolute;
+    top: 17px;
+    left: 6px;
+    color: #702D3B;
+    font-size: 14px;
+    white-space: pre;
+}
+
+.lucifer-face::after {
+    content: "⌣";
+    position: absolute;
+    bottom: 5px;
+    left: 19px;
+    color: #702D3B;
+    font-size: 15px;
+}
+
+.lucifer-horns::before,
+.lucifer-horns::after {
+    width: 15px;
+    height: 30px;
+    background: #702D3B;
+}
+
+.lucifer-body {
+    width: 65px;
+    height: 35px;
+    background: #702D3B;
+    border-radius: 20px 20px 5px 5px;
+    margin-top: -2px;
+}
+
+
+
+/* =====================================
+   ARENA FUTURISTA - REDISEÑO
+===================================== */
+
+#arenaSection {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at top, #934653 0%, transparent 55%),
+        linear-gradient(135deg, #260D16, #702D3B 55%, #32121D);
+    color: #F4EAE1;
+    padding: 35px 5%;
+}
+
+.arena-header {
+    padding: 25px;
+    border-bottom: 1px solid rgba(244,234,225,.2);
+}
+
+.arena-header h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 0 20px rgba(201,135,145,.5);
+}
+
+.arena-header .section-label {
+    color: #E5ADB5;
+    letter-spacing: 5px;
+}
+
+.arena-participants {
+    max-width: 1100px;
+    margin: 30px auto;
+    gap: 18px;
+}
+
+.arena-character {
+    background: linear-gradient(145deg, #F4EAE1, #EBD5D0);
+    border: 1px solid #C98791;
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 0 22px rgba(201,135,145,.15);
+}
+
+.arena-character h3 {
+    color: #702D3B;
+}
+
+.arena-stage {
+    max-width: 1100px;
+    background: rgba(28, 10, 17, .85);
+    border: 1px solid rgba(201,135,145,.5);
+    border-radius: 22px;
+    padding: 25px;
+    box-shadow: 0 0 35px rgba(0,0,0,.3);
+}
+
+.arena-status {
+    background: #702D3B;
+    color: #F4EAE1;
+    border: 1px solid #C98791;
+}
+
+.arena-message {
+    background: #F4EAE1;
+    border-left: 5px solid #C98791;
+    border-radius: 12px;
+}
+
+.arena-message h3 {
+    color: #702D3B;
+}
+
+.arena-controls button {
+    background: #C98791;
+    color: #32121D;
+    font-size: 14px;
+    letter-spacing: .5px;
+}
+
+.arena-controls button:hover {
+    background: #F4EAE1;
+    box-shadow: 0 0 18px rgba(244,234,225,.3);
+}

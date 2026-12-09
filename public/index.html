@@ -1,0 +1,445 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA Debate | Sala de preparación</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="setup-page">
+
+    <header class="topbar">
+        <a href="#" class="brand">
+            <span class="brand-icon">✦</span>
+            <span>IA DEBATE</span>
+        </a>
+        <span class="topbar-label">LA ARENA DE LAS IDEAS</span>
+    </header>
+
+    <main class="main-container">
+
+        <!-- PRESENTACIÓN -->
+        <section class="intro">
+            <span class="eyebrow">BIENVENIDO A LA ARENA</span>
+            <h1>Prepara el enfrentamiento.</h1>
+            <p>Elige a tus personajes, define el conflicto y deja que comience el caos.</p>
+        </section>
+
+        <!-- 1. TEMA -->
+        <section class="setup-panel" id="topicSection">
+
+            <div class="section-heading">
+                <span class="section-number">01</span>
+                <div>
+                    <span class="section-label">PRIMERO LO PRIMERO</span>
+                    <h2>¿De qué vamos a discutir?</h2>
+                </div>
+            </div>
+
+            <label for="topicSelect">Selecciona un tema</label>
+
+            <select id="topicSelect">
+                <option value="">Elige un tema...</option>
+                <option value="Religión vs. ciencia">Religión vs. ciencia</option>
+                <option value="Dios vs. el diablo">Dios vs. el diablo</option>
+                <option value="Reencarnación vs. vida después de la muerte">
+                    Reencarnación vs. vida después de la muerte
+                </option>
+                <option value="Capitalismo vs. socialismo">Capitalismo vs. socialismo</option>
+                <option value="Amor vs. dinero">Amor vs. dinero</option>
+                <option value="¿La humanidad está mejor sin religión?">
+                    ¿La humanidad está mejor sin religión?
+                </option>
+                <option value="¿La inteligencia artificial es peligrosa?">
+                    ¿La inteligencia artificial es peligrosa?
+                </option>
+                <option value="custom">Quiero escribir mi propio tema</option>
+            </select>
+
+            <textarea
+                id="customTopic"
+                class="hidden"
+                placeholder="Escribe el tema que quieres debatir..."
+                rows="3"
+            ></textarea>
+
+            <p class="field-hint">
+                Puedes elegir un tema sugerido o inventar uno.
+            </p>
+
+        </section>
+
+        <!-- 2. PERSONAJES -->
+        <section class="setup-panel" id="characterSection">
+
+            <div class="section-heading">
+                <span class="section-number">02</span>
+                <div>
+                    <span class="section-label">LOS PROTAGONISTAS</span>
+                    <h2>Elige a los contendientes.</h2>
+                    <p>Explora las categorías y selecciona los personajes que participarán.</p>
+                </div>
+            </div>
+
+            <!-- BUSCADOR -->
+            <div class="search-area">
+                <label for="characterSearch">Buscar personaje</label>
+                <input
+                    type="search"
+                    id="characterSearch"
+                    placeholder="Ej. Einstein, Lucifer, Petro..."
+                >
+            </div>
+
+            <!-- CATEGORÍAS DESPLEGABLES -->
+            <div class="category-list">
+
+                <details class="category-dropdown">
+                    <summary>
+                        <span>😈 Demonios</span>
+                        <span class="category-description">Figuras de la demonología y la tradición religiosa</span>
+                    </summary>
+                    <div class="category-content" id="demonsCatalog">
+                        <p class="catalog-placeholder">
+                            Aquí aparecerán los demonios, sus historias y personalidades.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="category-dropdown">
+                    <summary>
+                        <span>👼 Ángeles</span>
+                        <span class="category-description">Arcángeles y figuras angelicales</span>
+                    </summary>
+                    <div class="category-content" id="angelsCatalog">
+                        <p class="catalog-placeholder">
+                            Aquí aparecerán los ángeles y sus características.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="category-dropdown">
+                    <summary>
+                        <span>🔬 Científicos</span>
+                        <span class="category-description">Mentes que cambiaron nuestra forma de entender el mundo</span>
+                    </summary>
+                    <div class="category-content" id="scientistsCatalog">
+                        <p class="catalog-placeholder">
+                            Aquí aparecerán científicos famosos y sus personalidades.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="category-dropdown">
+                    <summary>
+                        <span>📚 Filósofos</span>
+                        <span class="category-description">Pensadores, cuestionadores y provocadores</span>
+                    </summary>
+                    <div class="category-content" id="philosophersCatalog">
+                        <p class="catalog-placeholder">
+                            Aquí aparecerán filósofos de distintas épocas.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="category-dropdown">
+                    <summary>
+                        <span>🏛️ Políticos</span>
+                        <span class="category-description">Figuras políticas, ideologías y rivalidades</span>
+                    </summary>
+
+                    <div class="category-content">
+
+                        <div class="politics-filters">
+                            <label for="politicsCountry">País</label>
+                            <select id="politicsCountry">
+                                <option value="all">Todos los países</option>
+                                <option value="Colombia">Colombia</option>
+                                <option value="Venezuela">Venezuela</option>
+                                <option value="Estados Unidos">Estados Unidos</option>
+                                <option value="Argentina">Argentina</option>
+                                <option value="Brasil">Brasil</option>
+                                <option value="México">México</option>
+                                <option value="España">España</option>
+                                <option value="Otros">Otros países</option>
+                            </select>
+
+                            <label for="politicsIdeology">Orientación política</label>
+                            <select id="politicsIdeology">
+                                <option value="all">Todas las corrientes</option>
+                                <option value="Izquierda">Izquierda</option>
+                                <option value="Centroizquierda">Centroizquierda</option>
+                                <option value="Centro">Centro</option>
+                                <option value="Centroderecha">Centroderecha</option>
+                                <option value="Derecha">Derecha</option>
+                                <option value="Otros">Otras / no clasificadas</option>
+                            </select>
+                        </div>
+
+                        <h3>🔥 Rivalidades políticas</h3>
+
+                        <div id="politicalRivalries">
+                            <p class="catalog-placeholder">
+                                Aquí aparecerán enfrentamientos políticos sugeridos.
+                            </p>
+                        </div>
+
+                        <h3>Todos los políticos</h3>
+
+                        <div id="politiciansCatalog">
+                            <p class="catalog-placeholder">
+                                Aquí aparecerá el catálogo de figuras políticas.
+                            </p>
+                        </div>
+
+                        <p class="field-hint">
+                            Las orientaciones políticas se mostrarán con contexto y fuentes.
+                            Las rivalidades distinguirán hechos, declaraciones y opiniones.
+                        </p>
+
+                    </div>
+                </details>
+
+                <details class="category-dropdown">
+                    <summary>
+                        <span>👽 Extraterrestres</span>
+                        <span class="category-description">Civilizaciones, visitantes y seres ficticios</span>
+                    </summary>
+                    <div class="category-content" id="aliensCatalog">
+                        <p class="catalog-placeholder">
+                            Aquí aparecerán personajes extraterrestres.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="category-dropdown">
+                    <summary>
+                        <span>🏺 Mitología e historia</span>
+                        <span class="category-description">Dioses, héroes y personajes históricos</span>
+                    </summary>
+                    <div class="category-content" id="mythologyCatalog">
+                        <p class="catalog-placeholder">
+                            Aquí aparecerán figuras históricas y mitológicas.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="category-dropdown">
+                    <summary>
+                        <span>✨ Personajes personalizados</span>
+                        <span class="category-description">Crea tus propios participantes</span>
+                    </summary>
+
+                    <div class="category-content">
+
+                        <label for="customCharacterName">Nombre del personaje</label>
+                        <input
+                            id="customCharacterName"
+                            type="text"
+                            placeholder="Ej. El juez del universo"
+                        >
+
+                        <label for="customCharacterPersonality">Personalidad</label>
+                        <textarea
+                            id="customCharacterPersonality"
+                            rows="3"
+                            placeholder="Describe cómo piensa, habla y discute..."
+                        ></textarea>
+
+                        <label for="customCharacterPosition">Postura o ideología</label>
+                        <input
+                            id="customCharacterPosition"
+                            type="text"
+                            placeholder="¿Qué defiende?"
+                        >
+
+                        <button type="button" id="addCustomCharacter">
+                            + Crear personaje
+                        </button>
+
+                    </div>
+                </details>
+
+            </div>
+
+            <!-- SELECCIONADOS -->
+            <div class="selected-area">
+                <div class="selected-heading">
+                    <h3>Tu lista de participantes</h3>
+                    <span id="selectedCount">0 seleccionados</span>
+                </div>
+
+                <div id="selectedCharacters" class="selected-characters">
+                    <p class="empty-selection">
+                        Todavía no has elegido personajes.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 3. MODALIDAD -->
+        <section class="setup-panel" id="modeSection">
+
+            <div class="section-heading">
+                <span class="section-number">03</span>
+                <div>
+                    <span class="section-label">LAS REGLAS DEL CAOS</span>
+                    <h2>¿Cómo se enfrentarán?</h2>
+                </div>
+            </div>
+
+            <div class="mode-options">
+
+                <label class="mode-option">
+                    <input type="radio" name="debateMode" value="one-vs-one" checked>
+                    <span class="mode-card">
+                        <span class="mode-icon">🥊</span>
+                        <strong>Uno contra uno</strong>
+                        <small>Dos personajes, un enfrentamiento directo.</small>
+                    </span>
+                </label>
+
+                <label class="mode-option">
+                    <input type="radio" name="debateMode" value="all-vs-all">
+                    <span class="mode-card">
+                        <span class="mode-icon">🔥</span>
+                        <strong>Todos contra todos</strong>
+                        <small>Cada participante puede discutir con cualquiera.</small>
+                    </span>
+                </label>
+
+                <label class="mode-option">
+                    <input type="radio" name="debateMode" value="teams">
+                    <span class="mode-card">
+                        <span class="mode-icon">⚔️</span>
+                        <strong>Por bandos</strong>
+                        <small>Forma dos equipos y enfrenta sus posturas.</small>
+                    </span>
+                </label>
+
+            </div>
+
+            <div id="teamsConfiguration" class="hidden">
+                <h3>Distribuye los equipos</h3>
+                <p>Después de elegir los participantes, podrás asignarlos a cada bando.</p>
+
+                <div class="team-columns">
+                    <div class="team-box">
+                        <h4>🔴 Bando A</h4>
+                        <div id="teamA"></div>
+                    </div>
+
+                    <div class="team-box">
+                        <h4>⚪ Bando B</h4>
+                        <div id="teamB"></div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 4. CONFIGURACIÓN EXTRA -->
+        <section class="setup-panel" id="rulesSection">
+
+            <div class="section-heading">
+                <span class="section-number">04</span>
+                <div>
+                    <span class="section-label">ÚLTIMOS DETALLES</span>
+                    <h2>Configura la discusión.</h2>
+                </div>
+            </div>
+
+            <label for="roundCount">Cantidad de rondas</label>
+            <select id="roundCount">
+                <option value="3">3 rondas</option>
+                <option value="5" selected>5 rondas</option>
+                <option value="8">8 rondas</option>
+                <option value="10">10 rondas</option>
+                <option value="15">15 rondas</option>
+            </select>
+
+            <label class="toggle-option">
+                <input type="checkbox" id="enableVoices" checked>
+                <span>🔊 Activar voces de los personajes</span>
+            </label>
+
+            <label class="toggle-option">
+                <input type="checkbox" id="enableCaptions" checked>
+                <span>💬 Mostrar subtítulos</span>
+            </label>
+
+            <label class="toggle-option">
+                <input type="checkbox" id="enableInterruptions" checked>
+                <span>🔥 Permitir réplicas y provocaciones</span>
+            </label>
+
+        </section>
+
+        <!-- CREAR -->
+        <section class="create-section">
+            <span class="section-label">LA ARENA TE ESPERA</span>
+            <h2>¿Todo listo?</h2>
+            <p>Prepara el enfrentamiento y lleva a tus personajes a la arena.</p>
+
+            <button type="button" id="createDebate" class="create-button">
+                ⚡ Crear enfrentamiento
+            </button>
+
+            <p id="setupMessage" class="setup-message">
+                Primero selecciona el tema y los participantes.
+            </p>
+            
+        </section>
+             <section id="arenaSection" class="hidden">
+
+            <div class="arena-header">
+                <span class="section-label">IA DEBATE · EN VIVO</span>
+                <h1 id="arenaTopic">Tema del enfrentamiento</h1>
+                <p id="arenaRound">Preparando la primera ronda...</p>
+            </div>
+
+            <div id="arenaParticipants" class="arena-participants">
+            </div>
+
+            <div class="arena-stage">
+                <div class="arena-status" id="arenaStatus">
+                    Esperando el inicio del debate...
+                </div>
+
+                <div id="arenaMessages" class="arena-messages">
+                </div>
+            </div>
+
+            <div class="arena-controls">
+                <button type="button" id="startArena">
+                    ⚡ Comenzar debate
+                </button>
+
+                <button type="button" id="stopArena">
+                    ■ Detener debate
+                </button>
+
+                <button type="button" id="backToSetup">
+                    ← Volver a preparación
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <span>IA DEBATE</span>
+        <p>Un espacio para cuestionarlo todo.</p>
+        <span>© 2026</span>
+    </footer>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
