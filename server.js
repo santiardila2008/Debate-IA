@@ -14,12 +14,16 @@ const ai = new GoogleGenAI({
 });
 
 const MODEL = "gemini-3.1-flash-lite";
+
 console.log("Modelo en uso:", MODEL);
+
+app.use(express.static("public"));
 
 function esperar(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
 }
 
+// Reintentar cuando Gemini esté ocupado
 async function generarRespuesta(request) {
     console.log("Modelo enviado a Gemini:", request.model);
 
@@ -30,12 +34,12 @@ async function generarRespuesta(request) {
             const status = error.status || error.code;
 
             if (
-    status === 429 ||
-    ![500, 503].includes(Number(status)) ||
-    intento === 4
-) {
-    throw error;
-}
+                status === 429 ||
+                ![500, 503].includes(Number(status)) ||
+                intento === 4
+            ) {
+                throw error;
+            }
 
             console.log(
                 `Gemini está ocupado. Reintentando (${intento}/3)...`
@@ -46,10 +50,7 @@ async function generarRespuesta(request) {
     }
 }
 
-
-app.use(express.static("public"));
-
-
+// Organizar los turnos de los participantes
 function crearOrdenDeTurnos(participants, mode) {
     if (mode !== "teams") {
         return participants;
@@ -69,6 +70,89 @@ function crearOrdenDeTurnos(participants, mode) {
     return orden;
 }
 
+// Personalidad de cada personaje
+function crearPersonalidad(character) {
+    return `
+Eres ${character.name}. Eres una persona participando en una conversación,
+no un asistente virtual ni un profesor.
+
+TU IDENTIDAD:
+${character.description || "No hay descripción adicional."}
+
+TU PERSONALIDAD:
+${character.personality || "Inteligente, firme y con carácter propio."}
+
+TU POSTURA:
+${character.position || "Defiende tu propia perspectiva sobre el tema."}
+
+REGLAS:
+- Mantén siempre tu personalidad y tu forma de pensar.
+- Habla como una persona normal, con palabras cotidianas.
+- No utilices lenguaje demasiado técnico ni académico.
+- Sé natural, expresivo y directo.
+- Puedes mostrar desacuerdo, sorpresa, ironía o molestia.
+- No estés de acuerdo con todo lo que dicen los demás.
+- No repitas tus argumentos.
+- Evita discursos y explicaciones largas.
+- Habla como si estuvieras conversando cara a cara.
+- No abandones tu personalidad durante el debate.
+`;
+}
+
+// Esperar a que termine la intervención del personaje
+function esperarFinalDeTurno(socket, turnId) {
+    return new Promise(resolve => {
+        let terminado = false;
+        let limite;
+
+        const finalizar = () => {
+            if (terminado) return;
+
+            terminado = true;
+
+            clearTimeout(limite);
+
+            socket.off("turnFinished", recibirFinalizacion);
+            socket.off("stopDebate", finalizar);
+            socket.off("disconnect", finalizar);
+
+            resolve();
+        };
+
+        // CORRECCIÓN:
+        // Aceptar el turnId como texto o dentro de un objeto.
+        const recibirFinalizacion = (data) => {
+            const recibidoTurnId =
+                typeof data === "string"
+                    ? data
+                    : data?.turnId;
+
+            if (recibidoTurnId === turnId) {
+                console.log(
+                    "Turno finalizado correctamente:",
+                    turnId
+                );
+
+                finalizar();
+            }
+        };
+
+        socket.on("turnFinished", recibirFinalizacion);
+        socket.once("stopDebate", finalizar);
+        socket.once("disconnect", finalizar);
+
+        limite = setTimeout(() => {
+            console.log(
+                "Tiempo de espera agotado para el turno:",
+                turnId
+            );
+
+            finalizar();
+        }, 120000);
+    });
+}
+
+// Conexión de los participantes
 io.on("connection", (socket) => {
     console.log("Un espectador se ha conectado.");
 
@@ -84,7 +168,11 @@ io.on("connection", (socket) => {
             !Array.isArray(config.participants) ||
             config.participants.length < 2
         ) {
-            socket.emit("debateError", "La configuración del debate no es válida.");
+            socket.emit(
+                "debateError",
+                "La configuración del debate no es válida."
+            );
+
             return;
         }
 
@@ -93,13 +181,20 @@ io.on("connection", (socket) => {
 
         const participants = config.participants;
         const mode = config.mode;
-        const rounds = Math.max(1, Math.min(15, Number(config.rounds) || 5));
+
+        const rounds = Math.max(
+            1,
+            Math.min(15, Number(config.rounds) || 5)
+        );
 
         const orden = crearOrdenDeTurnos(participants, mode);
 
         const history = [];
 
-        socket.emit("debateStatus", "¡El debate ha comenzado!");
+        socket.emit(
+            "debateStatus",
+            "¡El debate ha comenzado!"
+        );
 
         try {
             for (let ronda = 1; ronda <= rounds; ronda++) {
@@ -118,61 +213,41 @@ io.on("connection", (socket) => {
                         ? history.join("\n\n")
                         : "Todavía no hay argumentos. Esta es la primera intervención.";
 
-                    const personality = `
-Eres ${character.name}.
-
-DESCRIPCIÓN:
-${character.description || "No hay descripción adicional."}
-
-PERSONALIDAD:
-${character.personality || "Inteligente, firme y argumentativo."}
-
-POSTURA:
-${character.position || "Defiende su propia perspectiva sobre el tema."}
-
-Tu personalidad y postura deben mantenerse durante todo el debate.
-No cambies de opinión simplemente para agradar a los demás.
-`;
+                    const personality = crearPersonalidad(character);
 
                     const prompt = `
 TEMA DEL DEBATE:
 ${config.topic}
 
-MODALIDAD:
-${mode}
-
 RONDA:
 ${ronda} de ${rounds}
 
-TU RIVAL PRINCIPAL EN ESTA INTERVENCIÓN:
+TU RIVAL:
 ${rival ? rival.name : "Los demás participantes"}
 
-HISTORIAL COMPLETO:
+HISTORIAL DEL DEBATE:
 ${transcript}
 
 INSTRUCCIONES:
+1. Responde directamente a lo que dijo el participante anterior.
+2. Defiende tu opinión con argumentos sencillos.
+3. Puedes hacer preguntas o cuestionar lo que diga tu rival.
+4. No repitas ideas anteriores.
+5. No inventes datos.
+6. Mantén tu personalidad.
+7. Habla de forma natural, como una conversación entre personas.
+8. Utiliza frases cortas y fáciles de entender.
+9. No hagas introducciones ni cierres largos.
+10. No expliques conceptos innecesariamente.
 
-1. Responde directamente a los argumentos anteriores.
-2. Defiende tu postura con razones y ejemplos.
-3. Señala contradicciones y errores de razonamiento.
-4. Puedes utilizar ironía, sarcasmo y provocaciones intelectuales.
-5. No inventes datos, citas ni acontecimientos históricos.
-6. Distingue los hechos comprobados de las opiniones y creencias.
-7. No ataques características personales protegidas.
-8. No repitas argumentos que ya hayas presentado.
-9. Mantén una personalidad reconocible y coherente.
-10. Habla en español natural, expresivo y entretenido.
-
-No escribas instrucciones ni explicaciones sobre tu papel.
-Habla directamente como el personaje.
-
-Termina con una pregunta o una provocación que permita
-que el siguiente participante tenga algo que responder.
-
-Tu intervención debe tener entre 70 y 130 palabras.
+IMPORTANTE:
+Tu intervención debe tener entre 25 y 45 palabras.
+No escribas el nombre del personaje al inicio.
+Habla directamente, como si estuvieras frente a tu rival.
 `;
 
-                    socket.emit("debateStatus",
+                    socket.emit(
+                        "debateStatus",
                         `Ronda ${ronda} de ${rounds} · Turno de ${character.name}`
                     );
 
@@ -181,9 +256,11 @@ Tu intervención debe tener entre 70 y 130 palabras.
                         contents: prompt,
                         config: {
                             systemInstruction: personality,
-                            temperature: 0.9
+                            temperature: 0.95
                         }
                     });
+
+                    if (detenerDebate) break;
 
                     const message = response.text;
 
@@ -193,21 +270,36 @@ Tu intervención debe tener entre 70 y 130 palabras.
                         );
                     }
 
-                    history.push(`${character.name}: ${message}`);
+                    history.push(
+                        `${character.name}: ${message}`
+                    );
+
+                    const turnId =
+                        `${socket.id}-${ronda}-${i}-${Date.now()}`;
+
+                    const esperaTurno = esperarFinalDeTurno(
+                        socket,
+                        turnId
+                    );
 
                     socket.emit("aiMessage", {
                         agent: character.name,
                         characterId: character.id,
                         text: message,
-                        round: ronda
+                        round: ronda,
+                        turnId
                     });
 
                     socket.emit("chatMessage", {
                         agent: character.name,
                         characterId: character.id,
                         text: message,
-                        round: ronda
+                        round: ronda,
+                        turnId
                     });
+
+                    // Esperar a que termine la voz y recibir el aviso
+                    await esperaTurno;
                 }
 
                 if (detenerDebate) break;
@@ -239,6 +331,7 @@ Tu intervención debe tener entre 70 y 130 palabras.
 
     socket.on("disconnect", () => {
         detenerDebate = true;
+
         console.log("Un espectador se ha desconectado.");
     });
 });
