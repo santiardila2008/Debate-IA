@@ -397,7 +397,6 @@ socket.on("aiMessage", async data => {
 
     arenaStatus.textContent = `${data.agent} está hablando...`;
 
-    // Esperar a que termine la voz antes de avisar al servidor.
     await speakMessage(data.agent, data.text);
 
     if (!debateRunning) return;
@@ -494,7 +493,7 @@ if ("speechSynthesis" in window) {
 }
 
 /* =========================================
-   REPRODUCIR VOZ Y ESPERAR SU FINALIZACIÓN
+   VOCES PERSONALIZADAS
 ========================================= */
 
 function speakMessage(name, message) {
@@ -511,19 +510,80 @@ function speakMessage(name, message) {
         const utterance = new SpeechSynthesisUtterance(message);
 
         utterance.lang = "es-ES";
-        utterance.rate = 0.9;
-        utterance.pitch = 1;
+        utterance.volume = 1;
 
+        // Identificar personaje
+        const character = window.debateConfig.participants.find(
+            item => item.name === name
+        );
+
+        const characterId = character ? character.id : name;
+
+        // Velocidad y tono ligeramente más rápidos
+        const voiceStyles = {
+            socrates: {
+                rate: 0.98,
+                pitch: 0.85
+            },
+
+            plato: {
+                rate: 0.96,
+                pitch: 0.95
+            },
+
+            aristotle: {
+                rate: 1.00,
+                pitch: 0.80
+            },
+
+            nietzsche: {
+                rate: 1.08,
+                pitch: 0.95
+            },
+
+            jesus: {
+                rate: 0.94,
+                pitch: 1.00
+            },
+
+            "leon-xiv": {
+                rate: 0.97,
+                pitch: 0.90
+            },
+
+            augustine: {
+                rate: 0.96,
+                pitch: 0.85
+            },
+
+            "mother-teresa": {
+                rate: 0.93,
+                pitch: 1.15
+            }
+        };
+
+        const style = voiceStyles[characterId] || {
+            rate: 1.00,
+            pitch: 1.00
+        };
+
+        utterance.rate = style.rate;
+        utterance.pitch = style.pitch;
+
+        // Buscar voces en español
         const spanishVoices = availableVoices.filter(voice =>
             voice.lang.toLowerCase().startsWith("es")
         );
 
+        // Intentar asignar una voz distinta a cada personaje
         if (spanishVoices.length > 0) {
-            const index = Math.abs(
-                name.split("").reduce(
-                    (total, letter) => total + letter.charCodeAt(0), 0
-                )
-            ) % spanishVoices.length;
+            const voiceIndex = characters.findIndex(
+                item => item.id === characterId
+            );
+
+            const index = voiceIndex >= 0
+                ? voiceIndex % spanishVoices.length
+                : 0;
 
             utterance.voice = spanishVoices[index];
         }
@@ -542,6 +602,10 @@ function speakMessage(name, message) {
         window.speechSynthesis.speak(utterance);
     });
 }
+
+/* =========================================
+   INICIALIZAR
+========================================= */
 
 updateSelection();
 
